@@ -1,0 +1,123 @@
+ //resta
+fun main() {
+    val primer_numero = 12
+    val segundo_numero = 30
+    val resultado = primer_numero - segundo_numero
+
+    println("el resultado de la resta es: $resultado")
+}
+ //numeros
+fun main() {
+    print("un numero: ")
+    val num1 = readLine()?.toIntOrNull()
+    print("otro numero: ")
+    val num2 = readLine()?.toIntOrNull()
+
+    if (num1 == null || num2 == null) {
+        println("Por favor, ingresa números válidos.")
+        return
+    }
+
+    when {
+        num1 == num2 -> println("Los números son iguales.")
+        num1 > num2 -> println("El número $num1 es mayor que $num2.")
+        else -> println("El número $num2 es mayor que $num1.")
+    }
+}
+ //lista por 2
+fun main() {
+    val lista = listOf(1, 2, 3, 4, 5)
+    val listaMultiplicada = lista.map { it * 2 }
+
+    println("lista original: $lista")
+    println("lista multiplicada por 2: $listaMultiplicada")
+}
+ //suma
+fun main() {
+    val primer_numero = 20
+    val segundo_numero = 30
+    val tercer_numero = 28
+    val resultado = primer_numero + segundo_numero + tercer_numero
+
+    println("La suma de los numeros es: $resultado")
+}
+ //suma
+fun main() {
+    val primer_numero = 20
+    val segundo_numero = 30
+    val tercer_numero = 28
+    val resultado = primer_numero + segundo_numero + tercer_numero
+
+    println("La suma de los numeros es: $resultado")
+}
+//multiplicacion
+fun main() {
+    val primer_numero = 20
+    val segundo_numero = 30
+
+    val resultado = primer_numero * segundo_numero
+
+    println("La suma de los numeros es: $resultado")
+}
+//lista de paises
+fun saludar(nombre: String, edad: Int): String {
+    return "Hola soy, $nombre y tengo $edad años."
+}
+
+fun main() {
+    val mensaje = saludar(nombre = "Ivan", edad = 28)
+    println(mensaje)
+}
+ //when
+fun clasificarNumero(numero: Int): String {
+    return when {
+        numero < 0 -> "Negativo"
+        numero == 0 -> "Cero"
+        else -> "Positivo"
+    }
+}
+
+fun main() {
+    val numeros = listOf(-8, 0, 7)
+    for (num in numeros) {
+        println("El número $num es ${clasificarNumero(numero = num)}.")
+    }
+}
+//nombre edad
+fun saludar(nombre: String, edad: Int): String {
+    return "Hola soy, $nombre y tengo $edad años."
+}
+
+fun main() {
+    val mensaje = saludar(nombre = "Ivan", edad = 28)
+    println(mensaje)
+}
+//lista de paises
+fun main() {
+    val paisesYCapitales = listOf(
+        "Alemania" to "Berlin",
+        "Canadá" to "Ottawa",
+        "Australia" to "Canberra",
+        "Brasil" to "Brasilia",
+        "Egipto" to "El Cairo"
+    )
+
+    for ((pais, capital) in paisesYCapitales) {
+        println("Pais: $pais - Capital: $capital")
+    }
+}
+//par o impar
+fun main() {
+    print("Ingresa un número: ")
+    val numero = readLine()?.toIntOrNull()
+
+    if (numero == null) {
+        println("Por favor, ingresa un número válido.")
+    } else {
+        if (numero % 2 == 0) {
+            println("El número $numero es par.")
+        } else {
+            println("El número $numero es impar.")
+        }
+    }
+}
