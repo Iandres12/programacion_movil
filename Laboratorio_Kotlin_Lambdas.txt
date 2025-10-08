@@ -1,0 +1,144 @@
+=============================
+1️⃣ FACTORIAL CON LAMBDA
+=============================
+fun main() {
+    println("Ingrese un número para hallar el factorial")
+    val numero = readln().toInt()
+
+    val factorial: (Int) -> Int = { n ->
+        var resultado = 1
+        for (i in 1..n)
+            resultado *= i
+        resultado
+    }
+
+    println("El factorial de $numero es: ${factorial(numero)}")
+}
+
+=============================
+2️⃣ PROMEDIO DE UNA LISTA
+=============================
+fun main() {
+    println("Ingrese la lista de números (escriba 'fin' para terminar)")
+
+    val lista = mutableListOf<Int>()
+    val agregarNumero: (String) -> Unit = { entrada ->
+        if (entrada != "fin")
+            lista.add(entrada.toInt())
+    }
+
+    while (true) {
+        val entrada = readln()
+        if (entrada == "fin") break
+        agregarNumero(entrada)
+    }
+
+    val promedio: (List<Int>) -> Double = { numeros ->
+        var suma = 0
+        for (n in numeros) {
+            suma += n
+        }
+        suma.toDouble() / numeros.size
+    }
+
+    println("El promedio de la lista $lista es: ${promedio(lista)}")
+}
+
+=============================
+3️⃣ SERIE FIBONACCI
+=============================
+fun main() {
+    val fibonacci: () -> List<Int> = {
+        val lista = mutableListOf(0, 1)
+        for (i in 2 until 20) {
+            val siguiente = lista[i - 1] + lista[i - 2]
+            lista.add(siguiente)
+        }
+        lista
+    }
+
+    println("Los primeros 20 números de la serie Fibonacci son:")
+    println(fibonacci())
+}
+
+=============================
+4️⃣ CLASE PERSONA CON LAMBDA
+=============================
+class Persona(val nombre: String, val edad: Int) {
+    fun mostrarInformacion() {
+        println("Nombre: $nombre, Edad: $edad")
+    }
+}
+
+fun main() {
+    val crearPersona: (String, Int) -> Persona = { nombre, edad ->
+        Persona(nombre, edad)
+    }
+
+    val persona1 = crearPersona("Andres", 37)
+    val persona2 = crearPersona("Yair", 29)
+
+    persona1.mostrarInformacion()
+    persona2.mostrarInformacion()
+}
+
+=============================
+5️⃣ HERENCIA PERSONA Y ESTUDIANTE
+=============================
+open class Persona(val nombre: String, val edad: Int) {
+    fun mostrarInformacion() {
+        println("Nombre: $nombre, Edad: $edad")
+    }
+}
+
+class Estudiante(nombre: String, edad: Int, val calificacion: Double) : Persona(nombre, edad) {
+    fun mostrarEstudiante() {
+        println("Nombre: $nombre, Edad: $edad. Su calificación es: $calificacion")
+    }
+}
+
+fun main() {
+    val crearEstudiante: (String, Int, Double) -> Estudiante = { nombre, edad, calificacion ->
+        Estudiante(nombre, edad, calificacion)
+    }
+
+    val estudiante1 = crearEstudiante("Orlando", 30, 3.8)
+    val estudiante2 = crearEstudiante("Iván", 28, 4.0)
+
+    estudiante1.mostrarEstudiante()
+    estudiante2.mostrarEstudiante()
+}
+
+=============================
+6️⃣ INTERFAZ Y LAMBDAS CON CALCULADORA
+=============================
+interface Operaciones {
+    fun operar(a: Int, b: Int): Int
+}
+
+class Calculadora(val operacion: (Int, Int) -> Int) : Operaciones {
+    override fun operar(a: Int, b: Int): Int {
+        return operacion(a, b)
+    }
+}
+
+fun main() {
+    val suma = Calculadora { x, y -> x + y }
+    val resta = Calculadora { x, y -> x - y }
+
+    println("El resultado de la suma es ${suma.operar(25, 13)}")
+    println("El resultado de la resta es ${resta.operar(26, 13)}")
+}
+
+=============================
+7️⃣ FILTRAR NÚMEROS PARES
+=============================
+fun main() {
+    val numeros = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+    val filtrarPares: (List<Int>) -> List<Int> = { lista ->
+        lista.filter { it % 2 == 0 }
+    }
+
+    println("De la lista $numeros los números pares son ${filtrarPares(numeros)}")
+}
